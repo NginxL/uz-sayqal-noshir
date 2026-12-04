@@ -209,7 +209,7 @@ Sababi: korpus faqat tekshiruvda ishlaganda sayqal matnni oʻzbekchaga yaqinlash
 
 ## Ikki korpus: oʻzbek nasri va tarjimalar (tarjima izi)
 
-«Jahon adabiyoti» faqat tarjimalardan iborat — u professional tarjimonlar qanday yozishini koʻrsatadi. Sayqalning maqsadi esa — oʻzbek yozuvchisi yozgandek matn. Shuning uchun oʻzbek adabiy korpusi ham ulangan: Digitaluz korpusining adabiy qismi (Milliy kutubxona, Tahrirchi, Ziyonet/Ziyouz; kirill matn lotinga oʻgiriladi) — 24 885 asar, 820 mln soʻz, shundan ~533 mln soʻz asl oʻzbek asarlari.
+«Jahon adabiyoti» faqat tarjimalardan iborat — u professional tarjimonlar qanday yozishini koʻrsatadi. Sayqalning maqsadi esa — oʻzbek yozuvchisi yozgandek matn. Shuning uchun oʻzbek adabiy korpusi ham ulangan: Digitaluz korpusining adabiy qismi (Milliy kutubxona, Tahrirchi, Ziyonet/Ziyouz; kirill matn lotinga oʻgiriladi) — 24 885 asar, 798 mln soʻz, shundan 518 mln soʻz asl oʻzbek asarlari (17 784 asar). Raqamlar Bitikchi sanogʻiga koʻra berilgan: soʻz deb faqat lotin harfli soʻzlar olinadi, raqamlar sanalmaydi. Digitaluz oʻz hisobida 820 va 533 mln soʻz deb koʻrsatadi.
 
 ```powershell
 .venv\Scripts\python bitikchi.py ozbek-korpus-qur       # bir marta, ~1 soat, $env:BITIKCHI_OZBEK_MANBA → korpus/adabiy, korpus/ngramm.duckdb, korpus/meyorlar.json
