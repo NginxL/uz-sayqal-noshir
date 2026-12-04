@@ -267,6 +267,11 @@ Repoda faqat kod, nashriyot qoidalari (`qoidalar/`) va Claude Code agentlari (`.
 
 Korpus boʻlmasa ham Bitikchi ishlaydi, faqat lugʻat, darvoza va korpus ishoralari oʻchiriladi.
 
+## Hissa qoʻshish
+
+Yordamingiz kerak: tartib va boshlash uchun vazifalar — [CONTRIBUTING.md](CONTRIBUTING.md),
+yangilar uchun [`good first issue`](https://github.com/RBB-vibecoder/uz-sayqal-noshir/labels/good%20first%20issue).
+
 ## Litsenziya
 
 [Apache License 2.0](LICENSE).

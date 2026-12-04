@@ -5,6 +5,8 @@
 !/LICENSE
 !/NOTICE
 !/README.md
+!/CONTRIBUTING.md
+!/.github/
 !/requirements.txt
 !/bitikchi.py
 !/bitikchi/
