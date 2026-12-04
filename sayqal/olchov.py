@@ -1,9 +1,9 @@
-"""Bitikchi taklifini muharrirning haqiqiy tahriri (mezon) bilan solishtirish.
+"""Sayqal taklifini muharrirning haqiqiy tahriri (mezon) bilan solishtirish.
 
 Uchala matn so'zlarga bo'linadi. Tahrirdan oldingi matnning qaysi so'z o'rinlarini muharrir
-o'zgartirgan va qaysilarini Bitikchi o'zgartirgan — shu ikki to'plam solishtiriladi:
+o'zgartirgan va qaysilarini Sayqal o'zgartirgan — shu ikki to'plam solishtiriladi:
   topdi  = ikkalasi ham o'zgartirgan / muharrir o'zgartirgan   (muharrir tuzatgan joylarning qanchasi topildi)
-  aniqlik = ikkalasi ham o'zgartirgan / Bitikchi o'zgartirgan  (Bitikchi tekkan joylarning qanchasi o'rinli)
+  aniqlik = ikkalasi ham o'zgartirgan / Sayqal o'zgartirgan  (Sayqal tekkan joylarning qanchasi o'rinli)
 Bu joyni topganini o'lchaydi, so'z tanlovi bir xilligini emas: bitta xatoni ikki muharrir
 turli so'z bilan tuzatishi mumkin.
 """
@@ -38,7 +38,7 @@ def solishtir(oldin: str, taklif: str, mezon: str) -> dict:
     return {
         "sozlar": len(sozlar(oldin)),
         "muharrir": len(muh),
-        "bitikchi": len(bit),
+        "vosita": len(bit),
         "umumiy": len(muh & bit),
         "oldin_mezon": oxshashlik(oldin, mezon),
         "taklif_mezon": oxshashlik(taklif, mezon),

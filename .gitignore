@@ -8,8 +8,8 @@
 !/CONTRIBUTING.md
 !/.github/
 !/requirements.txt
-!/bitikchi.py
-!/bitikchi/
+!/sayqal.py
+!/sayqal/
 !/qoidalar/
 !/.claude/
 /.claude/*

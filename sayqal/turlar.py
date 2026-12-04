@@ -1,7 +1,7 @@
 """Tuzatish turlari — nashriyot tahrir zanjiri bilan bir xil ro'yxat.
 
 Manba: 4. Qoidalar/TAHRIR_ZANJIRI/02_OQUVCHI.md («tur» ro'yxati) va sayqal bosqichi jurnallaridagi
-turlar (o'qiluvchanlik, uslub, takror, edi). Bir xil ro'yxat bo'lgani uchun Bitikchi qarorlari
+turlar (o'qiluvchanlik, uslub, takror, edi). Bir xil ro'yxat bo'lgani uchun Sayqal qarorlari
 zanjir jurnallari (*.qolla.json) bilan birga hisoblanadi.
 
 Ikki guruh:

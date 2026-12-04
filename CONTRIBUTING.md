@@ -1,6 +1,6 @@
 # Loyihaga hissa qoʻshish
 
-Bitikchi oʻzbek tilidagi badiiy tarjimalarni oʻzbekcha yozilgandek qilish uchun yaratilgan ochiq vosita.
+Sayqal oʻzbek tilidagi badiiy tarjimalarni oʻzbekcha yozilgandek qilish uchun yaratilgan ochiq vosita.
 Oʻzbek tili bilan ishlaydigan har kimning yordami kerak: dasturchilar, tarjimonlar, muharrirlar, tilshunoslar.
 Kod yozmasangiz ham foydangiz tegadi: xato haqida xabar berish, hujjatni yaxshilash yoki tahrir qoidasini taklif qilish ham hissa.
 
@@ -19,7 +19,7 @@ git clone https://github.com/<sizning-akkauntingiz>/uz-sayqal-noshir.git
 cd uz-sayqal-noshir
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python bitikchi.py --help
+.venv\Scripts\python sayqal.py --help
 ```
 
 Linux yoki macOS'da `.venv\Scripts\` oʻrniga `.venv/bin/` yoziladi. Python 3.10 yoki undan yangisi kerak (loyiha 3.12 da sinalgan).
@@ -31,7 +31,7 @@ ham ishlaydi, faqat lugʻat, darvoza va korpus ishoralari oʻchadi. Korpusni qur
 
 1. Repo'ni fork qiling va alohida branch oching: `git checkout -b tuzatish/apostrof-istisnosi`.
 2. Oʻzgarishni kichik va bitta maqsadga qaratilgan qiling: bitta PR, bitta masala.
-3. Tekshiring: `python -m compileall -q bitikchi bitikchi.py` xatosiz oʻtsin, oʻzgartirgan buyruqni haqiqiy matnda ishga tushiring.
+3. Tekshiring: `python -m compileall -q sayqal sayqal.py` xatosiz oʻtsin, oʻzgartirgan buyruqni haqiqiy matnda ishga tushiring.
 4. PR tavsifida nimani va nega oʻzgartirganingizni, qanday tekshirganingizni yozing. Issue bilan bogʻliq boʻlsa: `Closes #12`.
 
 ## Kod uslubi

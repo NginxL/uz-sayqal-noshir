@@ -1,6 +1,6 @@
 ---
 name: Xato haqida xabar
-about: Bitikchi kutilganidek ishlamadi
+about: Sayqal kutilganidek ishlamadi
 labels: bug
 ---
 
@@ -9,7 +9,7 @@ Qisqacha: qaysi buyruq, nima kutdingiz, nima chiqdi.
 
 **Qanday takrorlash mumkin**
 ```
-python bitikchi.py ...
+python sayqal.py ...
 ```
 
 **Xato matni**

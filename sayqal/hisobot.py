@@ -50,7 +50,7 @@ def _dalilchi_yukla(korpus_yoli: Path | None, muzlatilgan: list[str] = ()):
         return Dalilchi(ishorachi=Ishorachi(), muzlatilgan=muzlatilgan)
     yol = korpus_yoli or STANDART_INDEKS
     if not yol.exists():
-        print(f"  Korpus indeksi yo'q ({yol}) — korpus dalillarisiz. Qurish: bitikchi.py korpus-qur")
+        print(f"  Korpus indeksi yo'q ({yol}) — korpus dalillarisiz. Qurish: sayqal.py korpus-qur")
         return None
     return Dalilchi(Korpus(yol), muzlatilgan=muzlatilgan)
 
@@ -145,7 +145,7 @@ SHABLON = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bitikchi — __SARLAVHA__</title>
+<title>Sayqal — __SARLAVHA__</title>
 <style>
   :root { --qogoz:#fbfaf7; --siyoh:#1f2328; --kul:#6a6f76; --chiziq:#e4e1da;
           --yashil:#1f7a4d; --yashil-fon:#e3f4ea; --qizil:#b42318; --qizil-fon:#fde8e6;
@@ -218,7 +218,7 @@ SHABLON = r"""<!doctype html>
 <main id="royxat"></main>
 <script>
 const M = __MALUMOT__;
-const KALIT = "bitikchi-qarorlar-" + M.kitob;
+const KALIT = "sayqal-qarorlar-" + M.kitob;
 const qarorlar = JSON.parse(localStorage.getItem(KALIT) || "{}");
 let filtr = "hammasi";
 const SODIQLIK = { toliq: "Asliyatga to'liq sodiq", qisman: "Qisman sodiq", shubhali: "Shubhali" };

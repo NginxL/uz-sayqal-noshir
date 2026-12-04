@@ -184,9 +184,9 @@ def bank_qur(chiqish: Path = STANDART_BANK, *, docx_papka: Path | None = None, t
 
 def qarorlardan(ish: Path, qarorlar: dict, sozlamalar: dict, bandlar: list[dict], natijalar: dict) -> list[dict]:
     """Muharrir qarorlari → bank yozuvlari (o'rganish halqasi):
-      qabul  → tarjima → taklif gaplari «tahrir» (muharrir Bitikchi yechimini tasdiqladi);
+      qabul  → tarjima → taklif gaplari «tahrir» (muharrir Sayqal yechimini tasdiqladi);
       tahrir → tarjima → muharrir matni gaplari «tahrir» (muharrirning o'z yechimi);
-      rad    → Bitikchi o'zgartirgan, muharrir qaytargan gaplar «tegmang» (tarjimon yechimi to'g'ri edi)."""
+      rad    → Sayqal o'zgartirgan, muharrir qaytargan gaplar «tegmang» (tarjimon yechimi to'g'ri edi)."""
     yozuvlar = []
     kitob, manba = sozlamalar["kitob"], "muharrir qarori"
     for band in bandlar:
@@ -204,7 +204,7 @@ def qarorlardan(ish: Path, qarorlar: dict, sozlamalar: dict, bandlar: list[dict]
                 if sozlar(oldin) != sozlar(keyin) and 5 <= len(sozlar(oldin)) <= 60:
                     yozuvlar.append({"turi": "tegmang", "manba": manba, "kitob": kitob, "bob": bob,
                                      "oldin": oldin, "keyin": "", "oxshashlik": round(ball, 3),
-                                     "tur": "", "sabab": "muharrir Bitikchi tahririni rad etdi", "qabul": True})
+                                     "tur": "", "sabab": "muharrir Sayqal tahririni rad etdi", "qabul": True})
     return yozuvlar
 
 

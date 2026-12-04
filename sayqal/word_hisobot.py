@@ -31,9 +31,9 @@ QIZIL, YASHIL, KUL, SIYOH = RGBColor(0xB4, 0x23, 0x18), RGBColor(0x1F, 0x7A, 0x4
 SODIQLIK = {"toliq": "to'liq sodiq", "qisman": "qisman sodiq", "shubhali": "SHUBHALI"}
 
 # Ustun kengliklari, mm (A4 albom: 297 − 2×12 = 273).
-USTUNLAR = [("№", 9), ("Asliyat", 55), ("Kitobdagi tarjima", 62), ("Bitikchi taklifi", 62), ("Tuzatishlar va izoh", 63), ("Qaror", 22)]
-# Mezon rejimi: Bitikchi taklifi muharrirning haqiqiy yakuniy tahriri bilan yonma-yon.
-USTUNLAR_MEZON = [("№", 8), ("Asliyat", 44), ("Tahrirdan oldin", 51), ("Bitikchi taklifi", 52), ("Yakuniy tahrir (muharrir)", 52), ("Tuzatishlar va moslik", 66)]
+USTUNLAR = [("№", 9), ("Asliyat", 55), ("Kitobdagi tarjima", 62), ("Sayqal taklifi", 62), ("Tuzatishlar va izoh", 63), ("Qaror", 22)]
+# Mezon rejimi: Sayqal taklifi muharrirning haqiqiy yakuniy tahriri bilan yonma-yon.
+USTUNLAR_MEZON = [("№", 8), ("Asliyat", 44), ("Tahrirdan oldin", 51), ("Sayqal taklifi", 52), ("Yakuniy tahrir (muharrir)", 52), ("Tuzatishlar va moslik", 66)]
 
 
 def _kitob_belgilari(matn: str) -> str:
@@ -165,7 +165,7 @@ def word_yarat(ish: Path, chiqish: Path, nom: str = "", kitob_belgilari: bool = 
 
     sarlavha = hujjat.add_paragraph()
     _run(sarlavha, nom or sozlamalar["kitob"], qalin=True, olcham=16)
-    _run(sarlavha, " — Bitikchi solishtirmasi", olcham=16, rang=KUL)
+    _run(sarlavha, " — Sayqal solishtirmasi", olcham=16, rang=KUL)
     malumot = hujjat.add_paragraph()
     _run(malumot,
          f"Uslub: {USLUBLAR[sozlamalar['uslub']]['nomi']} · daraja: {sozlamalar['daraja']} · "
@@ -181,27 +181,27 @@ def word_yarat(ish: Path, chiqish: Path, nom: str = "", kitob_belgilari: bool = 
     if mezon:
         olchovlar = [solishtir(band["tarjima"], (natijalar.get(band["id"]) or {}).get("taklif") or band["tarjima"], yak)
                      for band, yak in zip(bandlar, mezonlar)]
-        muh, bit, umumiy = (sum(olc[kalit] for olc in olchovlar) for kalit in ("muharrir", "bitikchi", "umumiy"))
+        muh, bit, umumiy = (sum(olc[kalit] for olc in olchovlar) for kalit in ("muharrir", "vosita", "umumiy"))
         yaqin = sum(olc["taklif_mezon"] > olc["oldin_mezon"] + 0.005 for olc in olchovlar)
         uzoq = sum(olc["taklif_mezon"] < olc["oldin_mezon"] - 0.005 for olc in olchovlar)
         qator = hujjat.add_paragraph()
         _run(qator, "Yakuniy tahrir bilan moslik: ", qalin=True)
-        _run(qator, f"muharrir {muh} ta so'z o'rnini o'zgartirgan, Bitikchi — {bit} ta, ikkalasi ham — {umumiy} ta. ")
+        _run(qator, f"muharrir {muh} ta so'z o'rnini o'zgartirgan, Sayqal — {bit} ta, ikkalasi ham — {umumiy} ta. ")
         if muh:
-            _run(qator, f"Muharrir tuzatgan joylarning {umumiy / muh:.0%} ini Bitikchi ham topgan", qalin=True)
+            _run(qator, f"Muharrir tuzatgan joylarning {umumiy / muh:.0%} ini Sayqal ham topgan", qalin=True)
         if bit:
-            _run(qator, f"; Bitikchi tekkan joylarning {umumiy / bit:.0%} i muharrir tuzatgan joyga to'g'ri keladi", qalin=True)
+            _run(qator, f"; Sayqal tekkan joylarning {umumiy / bit:.0%} i muharrir tuzatgan joyga to'g'ri keladi", qalin=True)
         _run(qator, f". Taklif yakuniy tahrirga yaqinlashgan abzats: {yaqin}, uzoqlashgan: {uzoq}.")
         izohcha = hujjat.add_paragraph()
         _run(izohcha, "Moslik joyni o'lchaydi, so'z tanlovini emas: bitta kamchilikni ikki muharrir turli so'z bilan "
                       "tuzatishi mumkin. Har qatordagi raqamlar shu abzats uchun.", kursiv=True, rang=KUL, olcham=9)
-    # O'qiluvchanlik ko'rsatkichlari: oldin → Bitikchi (→ muharrir)
+    # O'qiluvchanlik ko'rsatkichlari: oldin → Sayqal (→ muharrir)
     from .oqiluvchanlik import KORPUS_KORSATKICHLARI, KORSATKICHLAR, MEYORLI, meyorlar, olchov
     ishorachi = dalilchi.ishorachi if dalilchi else None
     korsatkichlar = KORSATKICHLAR + (KORPUS_KORSATKICHLARI if ishorachi else [])
     meyor = meyorlar()
     ustun_matnlari = [("Tahrirdan oldin", [band["tarjima"] for band in bandlar]),
-                      ("Bitikchi", [(natijalar.get(band["id"]) or {}).get("taklif") or band["tarjima"] for band in bandlar])]
+                      ("Sayqal", [(natijalar.get(band["id"]) or {}).get("taklif") or band["tarjima"] for band in bandlar])]
     if mezon:
         ustun_matnlari.append(("Muharrir (yakuniy)", mezonlar))
     olchamlar = [olchov(matnlar, ishorachi) for _, matnlar in ustun_matnlari]
@@ -274,7 +274,7 @@ def word_yarat(ish: Path, chiqish: Path, nom: str = "", kitob_belgilari: bool = 
                 _qatorli_diff(kataklar[4].paragraphs[0], tarjima, yakuniy)
             olc = olchovlar[tartib]
             paragraf = _paragraf(kataklar[5], True)
-            _run(paragraf, f"Moslik: muharrir {olc['muharrir']} · Bitikchi {olc['bitikchi']} · ikkalasi {olc['umumiy']}",
+            _run(paragraf, f"Moslik: muharrir {olc['muharrir']} · Sayqal {olc['vosita']} · ikkalasi {olc['umumiy']}",
                  qalin=True, rang=YASHIL if olc["umumiy"] else KUL)
             katak, birinchi = kataklar[5], False
         elif ozgarmagan:

@@ -6,7 +6,7 @@ bittadan qo'shni so'z bilan) korpusda sanaladi:
 
     eski ibora professional tarjimalarda ko'p uchraydi, yangisi kam  →  muharrirga ogohlantirish.
 
-N-gramm bazasi (korpus/ngramm.duckdb, bitikchi/ozbek_korpus.py) bo'lsa, hakam — o'zbek yozuvchilarining
+N-gramm bazasi (korpus/ngramm.duckdb, sayqal/ozbek_korpus.py) bo'lsa, hakam — o'zbek yozuvchilarining
 asl asarlari: eski ibora o'zbek nasrida ko'p, yangisi kam bo'lsa — ogohlantirish; eski ibora tarjima
 izi bo'lsa (tarjimalarda o'zbek nasriga nisbatan ko'p) — ogohlantirish yo'q. Bundan tashqari taklifda
 paydo bo'lgan, o'zbek nasrida deyarli uchramaydigan so'z juftlari ham ko'rsatiladi.

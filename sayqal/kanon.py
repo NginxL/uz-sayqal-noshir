@@ -1,4 +1,4 @@
-"""Kanon: zamonaviy o'zbek nasri ustalarining asl asarlari — Bitikchining asosiy til mezoni.
+"""Kanon: zamonaviy o'zbek nasri ustalarining asl asarlari — Sayqalning asosiy til mezoni.
 
 Ro'yxat: qoidalar/kanon-mualliflar.md (tahririy qaror, nashriyot belgilaydi). Korpusdagi asl
 hujjatlar ichidan muallif qatori (byline) shu ro'yxatdagi muallif bo'lganlari olinadi; muallif

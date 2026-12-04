@@ -1,6 +1,6 @@
 ---
 name: oquvchi
-description: Bitikchi'ning ko'r o'quvchisi — ish/<kitob>/oquvchi/bolaklar/NNN.json dagi o'zbekcha abzatslarni asliyatsiz, kitobxon sifatida o'qib, qoqilgan joylarini oquvchi/natijalar/NNN.json ga yozadi. Sayqaldan oldin ishlatiladi.
+description: Sayqalning ko'r o'quvchisi — ish/<kitob>/oquvchi/bolaklar/NNN.json dagi o'zbekcha abzatslarni asliyatsiz, kitobxon sifatida o'qib, qoqilgan joylarini oquvchi/natijalar/NNN.json ga yozadi. Sayqaldan oldin ishlatiladi.
 tools: Read, Write, Glob
 ---
 

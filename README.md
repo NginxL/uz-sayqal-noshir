@@ -1,9 +1,9 @@
-# Bitikchi — nashriyotning yakuniy tahrirchisi
+# Sayqal — nashriyotning yakuniy tahrirchisi
 
 > Open-source final-pass editor for Uzbek literary translations: Claude rewrites each paragraph,
 > Uzbek prose corpora gate every suggestion, and the editor accepts or rejects changes in an HTML/Word report.
 
-**Oʻrni:** tahrir zanjiridan keyin, vyorstkaga ketishdan oldin. **Vazifasi:** zanjirdan chiqqan oxirgi oʻzbekcha matnni oʻzbek kitobxoni uchun ravon, tushunarli va xatosiz qilish (standart daraja — `sayqal`). **Rakurs (2026-11-26):** sayqal **oʻzbek tilida, asliyatsiz** qilinadi (asliyat bilan solishtirish — tahrir zanjirining ishi, u bajarib boʻlingan); Bitikchi matnga oʻzbek adibi oʻz kitobini oxirgi marta oʻqib chiqayotgandek qaraydi. Mezon — **oʻzbek yozuvchilarining asl asarlari korpusi** (tarjimalar emas): oʻzbek adibi shu fikrni qanday yozgan boʻlardi.
+**Oʻrni:** tahrir zanjiridan keyin, vyorstkaga ketishdan oldin. **Vazifasi:** zanjirdan chiqqan oxirgi oʻzbekcha matnni oʻzbek kitobxoni uchun ravon, tushunarli va xatosiz qilish (standart daraja — `sayqal`). **Rakurs (2026-11-26):** sayqal **oʻzbek tilida, asliyatsiz** qilinadi (asliyat bilan solishtirish — tahrir zanjirining ishi, u bajarib boʻlingan); Sayqal matnga oʻzbek adibi oʻz kitobini oxirgi marta oʻqib chiqayotgandek qaraydi. Mezon — **oʻzbek yozuvchilarining asl asarlari korpusi** (tarjimalar emas): oʻzbek adibi shu fikrni qanday yozgan boʻlardi.
 
 Har abzatsga uch tayanch beriladi: korpusdan haqiqiy birikmalar va gaplar (oʻzbek nasri lugʻati), nashriyot muharririning tahrir namunalari (bank) va koʻr oʻquvchi qoqilgan joylar. Har taklif korpus darvozasidan oʻtadi: oʻzbek nasriga yaqinlashmagan taklif bekor qilinadi. Qolganini muharrir hisobotda koʻrib chiqib, qabul qiladi, tahrirlaydi yoki rad etadi; qarorlar bankka qaytadi.
 
@@ -15,16 +15,16 @@ Yengil / oʻrta / kuchli darajalar (xom tarjima uchun) avvalgidek asliyat bilan 
 1. tayyorla        asliyat.txt + tarjima.txt (+ glossariy.txt, kitob-qoidalari.md) → ish/<kitob>/
 2. kitob xaritasi  Claude Code'da: "xaritachi agenti bilan manba/<kitob> ni o'qib ish/<kitob> ga xarita yoz"
                    → ish/<kitob>/xarita.md (ovoz, leytmotivlar, tiklar, tuzilma) + xarita.json
-3. ko'r o'quvchi   python bitikchi.py oquvchi-tayyorla ish/<kitob>
+3. ko'r o'quvchi   python sayqal.py oquvchi-tayyorla ish/<kitob>
                    Claude Code'da (har bo'lak): "oquvchi agenti bilan ish/<kitob> NNN bo'lagini o'qi"
-                   python bitikchi.py oquvchi-qolla ish/<kitob>      → bolaklarga "oquvchi" belgilari
-4. qayta yozish    A) python bitikchi.py api ish/<kitob>             (Claude API, kalit kerak)
-                   B) Claude Code'da (har bo'lak): "bitikchi agenti bilan ish/<kitob> NNN bo'lagini qayta yoz"
-5. hisobot         python bitikchi.py hisobot ish/<kitob>  → hisobot.html   (yoki word)
+                   python sayqal.py oquvchi-qolla ish/<kitob>      → bolaklarga "oquvchi" belgilari
+4. qayta yozish    A) python sayqal.py api ish/<kitob>             (Claude API, kalit kerak)
+                   B) Claude Code'da (har bo'lak): "sayqal agenti bilan ish/<kitob> NNN bo'lagini qayta yoz"
+5. hisobot         python sayqal.py hisobot ish/<kitob>  → hisobot.html   (yoki word)
 6. muharrir        hisobot.html da Qabul / Tahrir / Rad → «Qarorlarni saqlash» → qarorlar.json
-7. birlashtir      python bitikchi.py birlashtir ish/<kitob> qarorlar.json
+7. birlashtir      python sayqal.py birlashtir ish/<kitob> qarorlar.json
                    → yakuniy-tarjima.txt, jurnal/<kitob>.jsonl; qarorlar namunalar bankiga qaytadi
-8. vyorstkaga      python bitikchi.py vyorstkaga ish/<kitob> <Kitob_toliq.txt> [--qarorlar qarorlar.json]
+8. vyorstkaga      python sayqal.py vyorstkaga ish/<kitob> <Kitob_toliq.txt> [--qarorlar qarorlar.json]
                    → <Kitob_toliq>_sayqal.txt: takliflar tegli vyorstka matniga qaytariladi (teglar, {{izohlar}},
                    ‘ ’ belgilari, qator oxiri saqlanadi; asl fayl o'zgarmaydi). --qarorlar bilan faqat qabul/tahrir.
 ```
@@ -35,28 +35,28 @@ Yengil / oʻrta / kuchli darajalar (xom tarjima uchun) avvalgidek asliyat bilan 
 
 Sinovlar koʻrsatdi: asliyatni har gap yonida koʻrib turgan muharrir uning qurilishini saqlab qoladi va mayda tuzatish bilan cheklanadi (267 abzatsdan 150 tasi oʻzgargan, shundan 91 tasida ≤3 soʻz). Shuning uchun:
 
-- **Koʻr oʻquvchi** (`oquvchi` agenti, [bitikchi/oquvchi.py](bitikchi/oquvchi.py)) matnni asliyatsiz, kitobxon sifatida oʻqib, qoqilgan joylarni belgilaydi («parcha» — «muammo», baho ravon / qoqildim / ogʻir). Muharrir shu joylarni asliyatga qarab qayta yozadi; «ogʻir» abzats yaxlit qayta yoziladi.
-- **Kitob xaritasi** (`xaritachi` agenti, [bitikchi/xarita.py](bitikchi/xarita.py)) butun matnni bir marta oʻqib chiqib, abzats-abzats ishlaydigan muharrir koʻrmaydigan narsalarni yozadi: leytmotivlar va ularning tanlangan shakli («creep» → «emakla», «oʻrmala» emas), takroriy tiklar («Uning aytishicha» ×10), hikoyachi ovozining burilishlari, yozuvlar tuzilmasi, xavfli abzatslar. Xarita korsatma.md ga kiradi; kod sayqaldan keyin leytmotiv shakllarini sanab, chetga chiqqan joyni hisobotda koʻrsatadi.
+- **Koʻr oʻquvchi** (`oquvchi` agenti, [sayqal/oquvchi.py](sayqal/oquvchi.py)) matnni asliyatsiz, kitobxon sifatida oʻqib, qoqilgan joylarni belgilaydi («parcha» — «muammo», baho ravon / qoqildim / ogʻir). Muharrir shu joylarni asliyatga qarab qayta yozadi; «ogʻir» abzats yaxlit qayta yoziladi.
+- **Kitob xaritasi** (`xaritachi` agenti, [sayqal/xarita.py](sayqal/xarita.py)) butun matnni bir marta oʻqib chiqib, abzats-abzats ishlaydigan muharrir koʻrmaydigan narsalarni yozadi: leytmotivlar va ularning tanlangan shakli («creep» → «emakla», «oʻrmala» emas), takroriy tiklar («Uning aytishicha» ×10), hikoyachi ovozining burilishlari, yozuvlar tuzilmasi, xavfli abzatslar. Xarita korsatma.md ga kiradi; kod sayqaldan keyin leytmotiv shakllarini sanab, chetga chiqqan joyni hisobotda koʻrsatadi.
 
 ### Koʻr solishtirish (A/B)
 
 Avtomatik koʻrsatkichlar nuqsonning yoʻqligini oʻlchaydi; matn «ravon va jonli» ekanini faqat oʻquvchi ayta oladi.
 
 ```powershell
-.venv\Scripts\python bitikchi.py ab-tayyorla ish\kitob-a ish\kitob-b   # 30 juftlik, tomonlari aralash
-.venv\Scripts\python bitikchi.py ab-hisobla ish\ab\kitob-a-vs-kitob-b   # hakam.json yoki to'ldirilgan docx
+.venv\Scripts\python sayqal.py ab-tayyorla ish\kitob-a ish\kitob-b   # 30 juftlik, tomonlari aralash
+.venv\Scripts\python sayqal.py ab-hisobla ish\ab\kitob-a-vs-kitob-b   # hakam.json yoki to'ldirilgan docx
 ```
 
-Hakam — muharrir (`juftlar.docx`, oxirgi ustunga 1 / 2 / =) yoki alohida agent (`hakam-korsatma.md` → `hakam.json`); qaysi variant qaysi ishdan — faqat `kalit.json` da. Kod: [bitikchi/ab.py](bitikchi/ab.py).
+Hakam — muharrir (`juftlar.docx`, oxirgi ustunga 1 / 2 / =) yoki alohida agent (`hakam-korsatma.md` → `hakam.json`); qaysi variant qaysi ishdan — faqat `kalit.json` da. Kod: [sayqal/ab.py](sayqal/ab.py).
 
 ### Oʻrganish halqasi
 
-`birlashtir` muharrir qarorlarini bankka qaytaradi: qabul → Bitikchi yechimi «tahrir» namunasi, tahrir → muharrirning oʻz yechimi, rad → tarjimon gapi «tegmang». Keyingi kitobda shu kitob yozuvlari ustun turadi (`Bank.tanla(kitob=…)`). Qoʻlda: `bank-qur --qarorlar ish/<kitob>`.
+`birlashtir` muharrir qarorlarini bankka qaytaradi: qabul → Sayqal yechimi «tahrir» namunasi, tahrir → muharrirning oʻz yechimi, rad → tarjimon gapi «tegmang». Keyingi kitobda shu kitob yozuvlari ustun turadi (`Bank.tanla(kitob=…)`). Qoʻlda: `bank-qur --qarorlar ish/<kitob>`.
 
 Muharrirga Word jadvali kerak boʻlsa (asliyat | tarjima | taklif | tuzatishlar | qaror):
 
 ```powershell
-.venv\Scripts\python bitikchi.py word ish\kitob --nom "«Kitob nomi» — 1-bob" --kitob-belgilari --chiqish "solishtirma.docx"
+.venv\Scripts\python sayqal.py word ish\kitob --nom "«Kitob nomi» — 1-bob" --kitob-belgilari --chiqish "solishtirma.docx"
 ```
 
 `--kitob-belgilari` — kitob `o‘` va `’` belgilari bilan terilgan boʻlsa, jadvalda ham shular ishlatiladi.
@@ -85,19 +85,19 @@ Nashriyot standarti boʻyicha tarjimadagi oddiy apostrof avtomatik almashtirilad
 - `kuchli` — xom yoki oʻrtacha tarjima uchun erkin qayta yozish.
 - `yengil` — deyarli tayyor matnda faqat xatolarni ushlash (bosmadan oldingi oxirgi tekshiruv).
 
-Word hisobotida **oʻqiluvchanlik koʻrsatkichlari** chiqadi (gap uzunligi, uzun gaplar, «-ning» zanjiri, olmosh zichligi, kalka belgilari, «edi»): tahrirdan oldin → Bitikchi → (mezon berilsa) muharrir.
+Word hisobotida **oʻqiluvchanlik koʻrsatkichlari** chiqadi (gap uzunligi, uzun gaplar, «-ning» zanjiri, olmosh zichligi, kalka belgilari, «edi»): tahrirdan oldin → Sayqal → (mezon berilsa) muharrir.
 | `--bolak` | bir boʻlakdagi abzatslar (agent uchun) | 25 |
 | `api --effort` | low … max | high |
 | `api --parallel` | bir vaqtdagi soʻrovlar | 4 |
 | `api --quruq` | soʻrovni yubormasdan koʻrsatish | — |
 
-- Uslub taʼriflari: [bitikchi/uslublar.py](bitikchi/uslublar.py).
+- Uslub taʼriflari: [sayqal/uslublar.py](sayqal/uslublar.py).
 - Nashriyot qoidalari (imlo, tinish belgilari): [qoidalar/nashriyot-qoidalari.md](qoidalar/nashriyot-qoidalari.md).
 - Ikkala dvigatel ham `tayyorla` yaratgan bitta `korsatma.md` dan foydalanadi.
 
 ## Tuzatish turlari va daraja
 
-Har bir tuzatishga tur belgilanadi. Turlar nashriyot tahrir zanjiridagi bilan bir xil (`TAHRIR_ZANJIRI/02_OQUVCHI.md` va sayqal jurnallari), roʻyxat: [bitikchi/turlar.py](bitikchi/turlar.py).
+Har bir tuzatishga tur belgilanadi. Turlar nashriyot tahrir zanjiridagi bilan bir xil (`TAHRIR_ZANJIRI/02_OQUVCHI.md` va sayqal jurnallari), roʻyxat: [sayqal/turlar.py](sayqal/turlar.py).
 
 | Guruh | Turlar | Daraja taʼsiri |
 |---|---|---|
@@ -121,14 +121,14 @@ Bundan tashqari, model asliyatga sodiqlikni oʻzi baholaydi: toʻliq, qisman yok
 
 ## Namunalar banki (muharrirning haqiqiy tahrirlari)
 
-Bitikchi har abzatsni yozishdan oldin bankdan oʻxshash gaplarga qilingan haqiqiy tahrirlarni («oldin → keyin») va «tegmang» namunalarini (tarjimonning muvaffaqiyatli yechimlari) koʻradi.
+Sayqal har abzatsni yozishdan oldin bankdan oʻxshash gaplarga qilingan haqiqiy tahrirlarni («oldin → keyin») va «tegmang» namunalarini (tarjimonning muvaffaqiyatli yechimlari) koʻradi.
 
 ```powershell
-.venv\Scripts\python bitikchi.py bank-qur --qarorlar ish\<kitob>    # muharrir qarorlaridan
-.venv\Scripts\python bitikchi.py tayyorla <manba> --daraja kuchli --bank bank\namunalar.jsonl
+.venv\Scripts\python sayqal.py bank-qur --qarorlar ish\<kitob>    # muharrir qarorlaridan
+.venv\Scripts\python sayqal.py tayyorla <manba> --daraja kuchli --bank bank\namunalar.jsonl
 ```
 
-- Manbalar: muharrir qarorlari, ikki versiya farqi (`--docx-papka` yoki `--tarjimon-pdf` + `--bosma-pdf`, gaplar juftlanadi) va tahririy ekspertiza (`--ekspertiza`: tavsiya bosma kitobda qoʻllangan boʻlsa — qabul, aks holda — rad; «YUTUQ» — tegmang). Kod: [bitikchi/bank.py](bitikchi/bank.py).
+- Manbalar: muharrir qarorlari, ikki versiya farqi (`--docx-papka` yoki `--tarjimon-pdf` + `--bosma-pdf`, gaplar juftlanadi) va tahririy ekspertiza (`--ekspertiza`: tavsiya bosma kitobda qoʻllangan boʻlsa — qabul, aks holda — rad; «YUTUQ» — tegmang). Kod: [sayqal/bank.py](sayqal/bank.py).
 - Sinov boblari bankka kirmaydi: `--sinov-boblari 001,002`.
 - Bank fayli (`bank/`) kitob matnlaridan iborat — ichki foydalanish uchun, gitga kirmaydi.
 
@@ -137,8 +137,8 @@ Bitikchi har abzatsni yozishdan oldin bankdan oʻxshash gaplarga qilingan haqiqi
 Professional tarjimonlar ishlatgan iboralarni tekshirish uchun: «Jahon adabiyoti» jurnalining 1997–2018-yillardagi 241 soni. Korpus ichki tadqiqot uchun, tarqatilmaydi.
 
 ```powershell
-.venv\Scripts\python bitikchi.py korpus-qur                      # bir marta: $env:BITIKCHI_JAHON_MANBA papkasi → korpus\
-.venv\Scripts\python bitikchi.py korpus "chidab bo'lmas darajada" "toqatni toq*"
+.venv\Scripts\python sayqal.py korpus-qur                      # bir marta: $env:SAYQAL_JAHON_MANBA papkasi → korpus\
+.venv\Scripts\python sayqal.py korpus "chidab bo'lmas darajada" "toqatni toq*"
 ```
 
 - Soʻrov lotin yoki kirill yozuvida boʻlishi mumkin. Korpus lotin yozuviga oʻgiriladi (oʻ gʻ — U+02BB, tutuq — U+02BC).
@@ -161,11 +161,11 @@ Korpus repoga kirmaydi: jurnaldagi tarjimalar oʻz mualliflari va tarjimonlariga
 ```
 
 ```powershell
-$env:BITIKCHI_JAHON_MANBA = "D:\korpus\jahon_adabiyoti"
-.venv\Scripts\python bitikchi.py korpus-matn D:\korpus\jahon_adabiyoti\pdf   # PDF → matn/
-.venv\Scripts\python bitikchi.py korpus-qur                                  # matn/ → korpus\jahon_adabiyoti.sqlite
-.venv\Scripts\python bitikchi.py ozbek-korpus-qur                            # n-grammlarning «jahon» ustuni shu indeksdan olinadi
-.venv\Scripts\python bitikchi.py korpus "chidab bo'lmas darajada"            # tekshiruv
+$env:SAYQAL_JAHON_MANBA = "D:\korpus\jahon_adabiyoti"
+.venv\Scripts\python sayqal.py korpus-matn D:\korpus\jahon_adabiyoti\pdf   # PDF → matn/
+.venv\Scripts\python sayqal.py korpus-qur                                  # matn/ → korpus\jahon_adabiyoti.sqlite
+.venv\Scripts\python sayqal.py ozbek-korpus-qur                            # n-grammlarning «jahon» ustuni shu indeksdan olinadi
+.venv\Scripts\python sayqal.py korpus "chidab bo'lmas darajada"            # tekshiruv
 ```
 
 1. `korpus-matn` har sonni PDFdan matnga oʻgiradi. Eski sonlarda cp1251 asosidagi oʻzbek kirill shriftlari bilan terilgan harflar (Ў, Қ, Ғ, Ҳ) avtomatik tiklanadi. Tayyor matn fayllari qayta yozilmaydi.
@@ -178,7 +178,7 @@ $env:BITIKCHI_JAHON_MANBA = "D:\korpus\jahon_adabiyoti"
 Indeks boʻlsa, `hisobot` har bir kichik oʻzgarishni (1–3 soʻz) korpusda sanaydi va kartada «Jahon adabiyotida» jadvalini koʻrsatadi: tarjimadagi va taklifdagi ibora necha martadan uchragani. Uslub tuzatishida eski ibora korpusda kamida 10 marta va yangisidan kamida 3 barobar koʻp uchrasa, ogohlantirish chiqadi, masalan: «chidab boʻlmas darajada» Jahon adabiyotida 54 marta uchraydi («toqatni toq qiladigan» — 0): uslub tuzatishi shartmi?
 
 - Sodiqlik tuzatishlari (tushib qolgan, ortiqcha, maʼno, imlo, grammatika) va sababi yozilmagan oʻzgarishlarga ogohlantirish chiqmaydi, faqat sanoq koʻrinadi.
-- Tuzatish turi hozircha model yozgan sababning soʻzlaridan taxmin qilinadi ([bitikchi/korpus_dalil.py](bitikchi/korpus_dalil.py)). Model har tuzatishga tur belgilaydigan boʻlgach, shu belgi ishlatiladi.
+- Tuzatish turi hozircha model yozgan sababning soʻzlaridan taxmin qilinadi ([sayqal/korpus_dalil.py](sayqal/korpus_dalil.py)). Model har tuzatishga tur belgilaydigan boʻlgach, shu belgi ishlatiladi.
 - `hisobot --korpussiz`: dalillarsiz, tezroq.
 
 ## Kanon: zamonaviy oʻzbek nasri ustalari
@@ -186,48 +186,48 @@ Indeks boʻlsa, `hisobot` har bir kichik oʻzgarishni (1–3 soʻz) korpusda san
 Lugʻat (birikmalar, misol gaplar), meʼyorlar va `soz` javobining asosiy ustuni **kanon**dan olinadi — [qoidalar/kanon-mualliflar.md](qoidalar/kanon-mualliflar.md) roʻyxatidagi adiblarning asl asarlari (2026-11-26: 34 muallif → 420 asar, 18 mln soʻz; muallif haqidagi 232 kitob va 451 qayta nashr chiqarib tashlangan). Roʻyxat — nashriyotning tahririy qarori: qator qoʻshing yoki oʻchiring, keyin:
 
 ```powershell
-.venv\Scripts\python bitikchi.py kanon-qur            # ajratish + kanon sanog'i + lug'at + me'yorlar (~15 daqiqa)
+.venv\Scripts\python sayqal.py kanon-qur            # ajratish + kanon sanog'i + lug'at + me'yorlar (~15 daqiqa)
 ```
 
-Keng korpus (518 mln soʻz asl nasr) faqat darvozada ishlatiladi — «bu birikma oʻzbek tilida umuman bormi» — chunki 18 mln soʻzda 3 soʻzli birikmalarning koʻpi tasodifan uchramaydi. Kod: [bitikchi/kanon.py](bitikchi/kanon.py).
+Keng korpus (518 mln soʻz asl nasr) faqat darvozada ishlatiladi — «bu birikma oʻzbek tilida umuman bormi» — chunki 18 mln soʻzda 3 soʻzli birikmalarning koʻpi tasodifan uchramaydi. Kod: [sayqal/kanon.py](sayqal/kanon.py).
 
 ## Oʻzbek nasri lugʻati va korpus darvozasi
 
-Korpus yozishdan OLDIN ishlaydi ([bitikchi/lugat.py](bitikchi/lugat.py)):
+Korpus yozishdan OLDIN ishlaydi ([sayqal/lugat.py](sayqal/lugat.py)):
 
 ```powershell
-.venv\Scripts\python bitikchi.py lugat-qur                    # bir marta, ~3 daqiqa (ngramm.duckdb kerak)
-.venv\Scripts\python bitikchi.py soz "bosh egib chidab" "jarohat"   # ibora o'zbek nasrida bormi, birikmalari, misol gaplar
-.venv\Scripts\python bitikchi.py darvoza ish\<kitob> --qolla  # o'zbek nasriga yaqinlashmagan takliflarni bekor qilish
+.venv\Scripts\python sayqal.py lugat-qur                    # bir marta, ~3 daqiqa (ngramm.duckdb kerak)
+.venv\Scripts\python sayqal.py soz "bosh egib chidab" "jarohat"   # ibora o'zbek nasrida bormi, birikmalari, misol gaplar
+.venv\Scripts\python sayqal.py darvoza ish\<kitob> --qolla  # o'zbek nasriga yaqinlashmagan takliflarni bekor qilish
 ```
 
 - **Lugʻat.** `tayyorla` har abzatsning asosiy soʻzlari uchun asl oʻzbek nasridan birikmalar («jarohat» → ogʻir jarohat 350, jarohat olgan 300, jarohat izi 152…) va misol gaplar (5 mln gap, 2 500 tasodifiy asar; sovet matbuoti belgilari bor gaplar chiqarib tashlangan) biriktiradi — `ozbek_nasri` maydoni.
-- **Agent soʻrovi.** `bitikchi` agenti yozishdan oldin `soz` bilan shubhali birikmani tekshiradi; 0 marta uchragan birikma yozilmaydi.
+- **Agent soʻrovi.** `sayqal` agenti yozishdan oldin `soz` bilan shubhali birikmani tekshiradi; 0 marta uchragan birikma yozilmaydi.
 - **Darvoza.** Taklifdagi 3-grammlarning oʻzbek nasrida (≥3) tasdiqlanish ulushi asl matnnikidan 5 punktdan koʻp tushsa yoki yangi kiritilgan birikmalarning 15 % dan koʻpi (kamida 3 tasi) hech qayerda uchramasa — taklif oʻtmaydi: hisobotda ogohlantirish chiqadi, abzats `darvoza --qolla` bilan asl matnga qaytariladi.
 
 Sababi: korpus faqat tekshiruvda ishlaganda sayqal matnni oʻzbekchaga yaqinlashtirmagan edi — sinov bobida tasdiqlangan 3-grammlar 17,4 % → 17,0 %, hech qayerda uchramaydigan yangi birikmalar — 217 ta («bosh egib chidab», «jarohatni bitkazishiga», «seva oladigan inson»).
 
 ## Ikki korpus: oʻzbek nasri va tarjimalar (tarjima izi)
 
-«Jahon adabiyoti» faqat tarjimalardan iborat — u professional tarjimonlar qanday yozishini koʻrsatadi. Sayqalning maqsadi esa — oʻzbek yozuvchisi yozgandek matn. Shuning uchun oʻzbek adabiy korpusi ham ulangan: Digitaluz korpusining adabiy qismi (Milliy kutubxona, Tahrirchi, Ziyonet/Ziyouz; kirill matn lotinga oʻgiriladi) — 24 885 asar, 798 mln soʻz, shundan 518 mln soʻz asl oʻzbek asarlari (17 784 asar). Raqamlar Bitikchi sanogʻiga koʻra berilgan: soʻz deb faqat lotin harfli soʻzlar olinadi, raqamlar sanalmaydi. Digitaluz oʻz hisobida 820 va 533 mln soʻz deb koʻrsatadi.
+«Jahon adabiyoti» faqat tarjimalardan iborat — u professional tarjimonlar qanday yozishini koʻrsatadi. Sayqalning maqsadi esa — oʻzbek yozuvchisi yozgandek matn. Shuning uchun oʻzbek adabiy korpusi ham ulangan: Digitaluz korpusining adabiy qismi (Milliy kutubxona, Tahrirchi, Ziyonet/Ziyouz; kirill matn lotinga oʻgiriladi) — 24 885 asar, 798 mln soʻz, shundan 518 mln soʻz asl oʻzbek asarlari (17 784 asar). Raqamlar Sayqal sanogʻiga koʻra berilgan: soʻz deb faqat lotin harfli soʻzlar olinadi, raqamlar sanalmaydi. Digitaluz oʻz hisobida 820 va 533 mln soʻz deb koʻrsatadi.
 
 ```powershell
-.venv\Scripts\python bitikchi.py ozbek-korpus-qur       # bir marta, ~1 soat, $env:BITIKCHI_OZBEK_MANBA → korpus/adabiy, korpus/ngramm.duckdb, korpus/meyorlar.json
+.venv\Scripts\python sayqal.py ozbek-korpus-qur       # bir marta, ~1 soat, $env:SAYQAL_OZBEK_MANBA → korpus/adabiy, korpus/ngramm.duckdb, korpus/meyorlar.json
 ```
 
 - **Asl / tarjima ajratish** (taxminiy): kitob boshida tarjima belgisi («tarjima», «ruschadan»…) yoki xorijiy ism va unvonlar zich boʻlsa — tarjima. «Asl» qismiga baribir bir oz tarjima aralashib qoladi, shuning uchun quyidagi nisbatlar haqiqiydan kichikroq chiqadi.
-- **Birikmalar sanogʻi**: 1–3 soʻzli birikmalar (tinish belgisidan oʻtmaydi) uch ustunda sanaladi: asl oʻzbek nasri, oʻzbek korpusidagi tarjimalar, «Jahon adabiyoti». Kod: [bitikchi/ozbek_korpus.py](bitikchi/ozbek_korpus.py).
+- **Birikmalar sanogʻi**: 1–3 soʻzli birikmalar (tinish belgisidan oʻtmaydi) uch ustunda sanaladi: asl oʻzbek nasri, oʻzbek korpusidagi tarjimalar, «Jahon adabiyoti». Kod: [sayqal/ozbek_korpus.py](sayqal/ozbek_korpus.py).
 - Korpusdan faqat sanoqlar olinadi; matn koʻchirilmaydi. Korpus ichki foydalanish uchun, gitga kirmaydi.
 
 `korpus/ngramm.duckdb` boʻlsa, quyidagilar avtomatik ishlaydi:
 
 | Qayerda | Nima |
 |---|---|
-| `tayyorla` | Har abzatsga **korpus ishoralari**: «tarjima izi» (birikma tarjimalarda oʻzbek nasriga nisbatan 2,5+ barobar koʻp, uning soʻzlari esa alohida olinganda bunday emas — mavzu soʻzi emas) va «gʻaliz» (ikki keng tarqalgan soʻz oʻzbek nasrida deyarli yonma-yon kelmaydi). Model ularni hukm emas, eʼtibor joyi sifatida oladi. Oʻchirish: `--ishorasiz`. Kod: [bitikchi/korpus_ishora.py](bitikchi/korpus_ishora.py). |
+| `tayyorla` | Har abzatsga **korpus ishoralari**: «tarjima izi» (birikma tarjimalarda oʻzbek nasriga nisbatan 2,5+ barobar koʻp, uning soʻzlari esa alohida olinganda bunday emas — mavzu soʻzi emas) va «gʻaliz» (ikki keng tarqalgan soʻz oʻzbek nasrida deyarli yonma-yon kelmaydi). Model ularni hukm emas, eʼtibor joyi sifatida oladi. Oʻchirish: `--ishorasiz`. Kod: [sayqal/korpus_ishora.py](sayqal/korpus_ishora.py). |
 | `hisobot`, `word` | **Ikki tomonlama tekshiruv**: (1) uslub tuzatishida eski ibora oʻzbek nasrida koʻp (30+), yangisidan 3+ barobar koʻp va tarjima izi emas — «uslub tuzatishi shartmi?»; eski ibora tarjima izi boʻlsa — ogohlantirish yoʻq; (2) taklifda paydo boʻlgan, oʻzbek nasrida deyarli uchramaydigan soʻz juftlari — «gʻalizmi?». |
 | `word` | Oʻqiluvchanlik jadvalida «tarjima izi» va «gʻaliz juftlar» zichligi hamda **oʻzbek nasri meʼyori** ustuni (tasodifiy 300 asl asar boʻyicha). |
 
-Tarjima izi qoidalari ([bitikchi/korpus_ishora.py](bitikchi/korpus_ishora.py)) shunday birikmalardan tuziladi: «Jahon adabiyoti»da asl oʻzbek nasriga nisbatan 2,5–30 barobar koʻp uchraydi, jurnalning kamida 8 sonida bor, oʻzbek korpusidagi tarjima kitoblarda ham koʻp (ikkinchi guvoh — jurnal shtamplari va rukn nomlarini chiqarib tashlaydi), tarkibida yordamchi soʻz bor (mavzu birikmalari — «birinchi jahon urushi» — chiqarib tashlanadi). Natija: «javob berdi u», «shivirladi u», «u yoki bu», «na faqat», «nima deb oʻylaysiz», «qaysidir darajada», «jilmaydi va» kabi ~200 birikma.
+Tarjima izi qoidalari ([sayqal/korpus_ishora.py](sayqal/korpus_ishora.py)) shunday birikmalardan tuziladi: «Jahon adabiyoti»da asl oʻzbek nasriga nisbatan 2,5–30 barobar koʻp uchraydi, jurnalning kamida 8 sonida bor, oʻzbek korpusidagi tarjima kitoblarda ham koʻp (ikkinchi guvoh — jurnal shtamplari va rukn nomlarini chiqarib tashlaydi), tarkibida yordamchi soʻz bor (mavzu birikmalari — «birinchi jahon urushi» — chiqarib tashlanadi). Natija: «javob berdi u», «shivirladi u», «u yoki bu», «na faqat», «nima deb oʻylaysiz», «qaysidir darajada», «jilmaydi va» kabi ~200 birikma.
 
 **Sinov — badiiy hikoya, tahrir zanjiri natijasi, 267 abzats** (1000 soʻzga). Toʻliq = koʻr oʻquvchi + kitob xaritasi + korpus ishoralari:
 
@@ -251,7 +251,7 @@ Muharrir ikkala toʻplamni toʻldirgach (60 juftlik): toʻliq **33 : 27**. Agent
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "..."
-.venv\Scripts\python bitikchi.py api ish\kitob
+.venv\Scripts\python sayqal.py api ish\kitob
 ```
 
 Model: `claude-opus-5-5`. Koʻrsatma keshlanadi. Model xavfsizlik sababli rad etsa, soʻrov avtomatik ravishda zaxira modelda qayta bajariladi (`fallbacks: "default"`). Ish uzilib qolsa, buyruqni qayta bering: tayyor abzatslar oʻtkazib yuboriladi.
@@ -261,11 +261,11 @@ Model: `claude-opus-5-5`. Koʻrsatma keshlanadi. Model xavfsizlik sababli rad et
 Repoda faqat kod, nashriyot qoidalari (`qoidalar/`) va Claude Code agentlari (`.claude/agents/`) bor. Kitob matnlari va tarjimalar, namunalar banki (`bank/`), ish papkalari (`ish/`), jurnallar (`jurnal/`) va korpuslar (`korpus/`) mualliflik huquqi va litsenziya sababli kirmaydi, ularni oʻzingiz tayyorlaysiz:
 
 - **Matn:** `asliyat.txt` + `tarjima.txt` (yuqoridagi «Kirish fayllari»).
-- **Oʻzbek korpusi:** Digitaluz Uzbek Language Corpus (ODC-BY) parquet fayllari → `$env:BITIKCHI_OZBEK_MANBA` yoki `ozbek-korpus-qur --manba`.
+- **Oʻzbek korpusi:** Digitaluz Uzbek Language Corpus (ODC-BY) parquet fayllari → `$env:SAYQAL_OZBEK_MANBA` yoki `ozbek-korpus-qur --manba`.
 - **«Jahon adabiyoti» korpusi** (ixtiyoriy): jurnal sonlarining PDF fayllaridan quriladi. Yuqoridagi «Korpusni qurish» boʻlimiga qarang.
 - **Bank:** muharrir qarorlaridan toʻplanadi (`birlashtir`, `bank-qur --qarorlar`).
 
-Korpus boʻlmasa ham Bitikchi ishlaydi, faqat lugʻat, darvoza va korpus ishoralari oʻchiriladi.
+Korpus boʻlmasa ham Sayqal ishlaydi, faqat lugʻat, darvoza va korpus ishoralari oʻchiriladi.
 
 ## Hissa qoʻshish
 

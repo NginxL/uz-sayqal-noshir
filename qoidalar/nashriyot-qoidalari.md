@@ -44,7 +44,7 @@ qoidalariga moslab tahrirlang. Har bir qoida qisqa va aniq bo'lsin.
 
 ## Muharrir didi (ko'r solishtirishlardan, 60 juftlik, 2026-11-25)
 
-Bosh muharrir ikki Bitikchi variantini yonma-yon, qaysi biri qaysi ekanini bilmay baholadi. Barqaror chiqqan
+Bosh muharrir ikki Sayqal variantini yonma-yon, qaysi biri qaysi ekanini bilmay baholadi. Barqaror chiqqan
 afzalliklar:
 
 - **Ixchamlik yoyilmadan ustun.** «Qanday ketishimizni bilmayman» — «qanday qilib ketamiz, bilmayman»dan;

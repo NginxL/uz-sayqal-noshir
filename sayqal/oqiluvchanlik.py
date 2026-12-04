@@ -1,6 +1,6 @@
 """O'qiluvchanlik ko'rsatkichlari: «ravon bo'ldimi» degan savolga raqam bilan javob.
 
-Har bir ko'rsatkich matnning butun bobi uchun hisoblanadi va tahrirdan oldin / Bitikchidan keyin /
+Har bir ko'rsatkich matnning butun bobi uchun hisoblanadi va tahrirdan oldin / Sayqaldan keyin /
 muharrirdan keyin solishtiriladi. Bu sifat bahosi emas, yo'nalish ko'rsatkichi: masalan, kalka
 belgilari va «-ning» zanjirlari kamaysa — matn o'zbekchaga yaqinlashgan.
 Ro'yxatlar: GREAT_BOOKS_USLUB.md 12.6–12.8 va TAHRIR_ZANJIRI/03_SAYQAL.md.
@@ -76,5 +76,5 @@ def _korpus_olchovi(abzatslar: list[str], ishorachi, soz_soni: int) -> dict:
 
 
 def meyorlar() -> dict:
-    """O'zbek asl nasri me'yorlari (bitikchi/ozbek_korpus.meyor_qur yaratadi), bo'lmasa — bo'sh."""
+    """O'zbek asl nasri me'yorlari (sayqal/ozbek_korpus.meyor_qur yaratadi), bo'lmasa — bo'sh."""
     return json.loads(MEYOR_FAYLI.read_text(encoding="utf-8")) if MEYOR_FAYLI.exists() else {}

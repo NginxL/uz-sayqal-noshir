@@ -1,6 +1,6 @@
 """Har abzatsga korpus ishoralari: tarjima izi va o'zbek nasrida uchramaydigan birikmalar.
 
-Ikki korpus solishtiriladi (bitikchi/ozbek_korpus.py):
+Ikki korpus solishtiriladi (sayqal/ozbek_korpus.py):
   asl    — o'zbek adabiy korpusidagi asl (tarjima bo'lmagan) asarlar;
   jahon  — «Jahon adabiyoti» jurnali (faqat tarjimalar).
 
@@ -11,7 +11,7 @@ Ishora turlari:
                 deyarli uchramaydi.
 
 Ishora hukm emas: model asliyat va kontekstga qarab o'zi hal qiladi. Kod hisobotda ham xuddi
-shu o'lchovlar bilan Bitikchi kiritgan yangi birikmalarni tekshiradi (korpus_dalil.py).
+shu o'lchovlar bilan Sayqal kiritgan yangi birikmalarni tekshiradi (korpus_dalil.py).
 """
 
 from __future__ import annotations

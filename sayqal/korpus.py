@@ -1,6 +1,6 @@
 """«Jahon adabiyoti» korpusi indeksi: ibora professional tarjimalarda qanchalik uchraydi.
 
-Korpus (repoga kirmaydi, tarqatilmaydi): BITIKCHI_JAHON_MANBA muhit o'zgaruvchisi yoki --korpus
+Korpus (repoga kirmaydi, tarqatilmaydi): SAYQAL_JAHON_MANBA muhit o'zgaruvchisi yoki --korpus
   matn/JA_YYYY-MM.txt   — har son, "=====[sahifa N]=====" bilan bo'lingan, asosan kirillda
   katalog.csv           — har sondagi tarjima asarlar va boshlanish sahifasi
   skan_ro_yxat.txt      — OCR bilan o'qilgan sonlar (ў/қ/ғ/ҳ xatolari bo'lishi mumkin)
@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 STANDART_INDEKS = Path(__file__).resolve().parent.parent / "korpus" / "jahon_adabiyoti.sqlite"
-STANDART_KORPUS = Path(os.environ.get("BITIKCHI_JAHON_MANBA") or STANDART_INDEKS.parent / "manba" / "jahon_adabiyoti")
+STANDART_KORPUS = Path(os.environ.get("SAYQAL_JAHON_MANBA") or STANDART_INDEKS.parent / "manba" / "jahon_adabiyoti")
 
 # --- kirill → lotin ----------------------------------------------------------
 # Jahon_adabiyoti/skript/parallel.py dagi lotin() qoidalari asosida, so'z bo'yicha ishlaydi.
@@ -264,7 +264,7 @@ def _regex(sozlar: list[str]) -> re.Pattern:
 class Korpus:
     def __init__(self, indeks: Path = STANDART_INDEKS):
         if not indeks.exists():
-            raise SystemExit(f"Korpus indeksi yo'q: {indeks}\nAvval: python bitikchi.py korpus-qur")
+            raise SystemExit(f"Korpus indeksi yo'q: {indeks}\nAvval: python sayqal.py korpus-qur")
         self.baza = sqlite3.connect(f"file:{indeks.as_posix()}?mode=ro", uri=True)
 
     def malumot(self) -> dict:

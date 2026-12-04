@@ -1,6 +1,6 @@
 ---
 name: xaritachi
-description: Bitikchi'ning bosh muharriri — manba papkasidagi asliyat.txt va tarjima.txt ni butun o'qib, ish/<kitob>/xarita.md (ovoz, leytmotivlar, takroriy tiklar, tuzilma, xavfli joylar) va xarita.json (kod uchun leytmotiv shakllari) yozadi. Sayqaldan oldin bir marta ishlatiladi.
+description: Sayqalning bosh muharriri — manba papkasidagi asliyat.txt va tarjima.txt ni butun o'qib, ish/<kitob>/xarita.md (ovoz, leytmotivlar, takroriy tiklar, tuzilma, xavfli joylar) va xarita.json (kod uchun leytmotiv shakllari) yozadi. Sayqaldan oldin bir marta ishlatiladi.
 tools: Read, Write, Glob
 ---
 

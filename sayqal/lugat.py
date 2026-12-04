@@ -1,6 +1,6 @@
 """O'zbek nasri lug'ati: korpusni yozish bosqichiga ulash.
 
-Korpus (bitikchi/ozbek_korpus.py) hozirgacha faqat yozilgan matnni tekshirardi. Bu modul uni
+Korpus (sayqal/ozbek_korpus.py) hozirgacha faqat yozilgan matnni tekshirardi. Bu modul uni
 yozishdan OLDIN ishlatadi: abzatsdagi asosiy so'zlar uchun o'zbek yozuvchilarining asl asarlaridan
 (tarjima emas) haqiqiy birikmalar va gaplar olinadi va dvigatelga «o'zbek adibi buni qanday deydi»
 ko'rinishida beriladi.
@@ -131,7 +131,7 @@ class Lugat:
         bor = self.ngramm.con.execute(
             "SELECT count(*) FROM information_schema.tables WHERE table_name = 'birikma_lugat'").fetchall()[0][0]
         if not bor:
-            raise SystemExit("birikma_lugat jadvali yo'q — avval: bitikchi.py lugat-qur")
+            raise SystemExit("birikma_lugat jadvali yo'q — avval: sayqal.py lugat-qur")
         self.gaplar_bazasi = sqlite3.connect(gaplar_bazasi) if gaplar_bazasi.exists() else None
         self._birikmalar: dict[str, list[tuple[str, int]]] = {}
 

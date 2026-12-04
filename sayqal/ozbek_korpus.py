@@ -3,7 +3,7 @@
 Maqsad — tarjima izini ma'lumot bilan topish: o'zbek yozuvchilari kam, tarjimonlar ko'p
 ishlatadigan birikmalar, hamda o'zbek nasrida umuman uchramaydigan (g'aliz) birikmalar.
 
-Manba (repoga kirmaydi): BITIKCHI_OZBEK_MANBA muhit o'zgaruvchisi yoki --manba papkasidagi *.parquet
+Manba (repoga kirmaydi): SAYQAL_OZBEK_MANBA muhit o'zgaruvchisi yoki --manba papkasidagi *.parquet
 (Digitaluz Uzbek Language Corpus, ODC-BY). Faqat register = Literary, manbalar: Milliy kutubxona,
 Tahrirchi, Ziyonet/Ziyouz. Kirill matn lotinga o'giriladi, hamma matn kichik harfga keltiriladi.
 
@@ -11,7 +11,7 @@ Bosqichlar:
   1. adabiy_qur   → korpus/adabiy/NNN.parquet  (id, manba, yil, tur, sozlar, satr_soz, matn)
                     tur: "tarjima" — boshida tarjima belgisi bor, aks holda "asl".
   2. ngramm_qur   → korpus/ngramm.duckdb  (1–3 so'zli birikmalar: asl, tarjima, jahon sanog'i)
-  3. Ngramm(...)  — tez so'rov (Bitikchi ish paytida).
+  3. Ngramm(...)  — tez so'rov (Sayqal ish paytida).
 
 Faqat sanoqlar ishlatiladi; korpusdan matn ko'chirilmaydi.
 """
@@ -27,7 +27,7 @@ from pathlib import Path
 from .korpus import STANDART_INDEKS as JAHON_INDEKS, kirill_lotin
 
 ILDIZ = Path(__file__).resolve().parent.parent
-STANDART_MANBA = Path(os.environ.get("BITIKCHI_OZBEK_MANBA") or ILDIZ / "korpus" / "manba" / "digitaluz")
+STANDART_MANBA = Path(os.environ.get("SAYQAL_OZBEK_MANBA") or ILDIZ / "korpus" / "manba" / "digitaluz")
 ADABIY_PAPKA = ILDIZ / "korpus" / "adabiy"
 NGRAMM_BAZA = ILDIZ / "korpus" / "ngramm.duckdb"
 

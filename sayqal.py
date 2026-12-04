@@ -1,17 +1,17 @@
-﻿"""Bitikchi — buyruqlar.
+﻿"""Sayqal — buyruqlar.
 
-    python bitikchi.py tayyorla manba/kitob --uslub badiiy --daraja yengil
-    python bitikchi.py api ish/kitob                  # 1-dvigatel: Claude API
-    (yoki Claude Code'da: "bitikchi agenti bilan ish/kitob ni qayta yoz")   # 2-dvigatel
-    python bitikchi.py hisobot ish/kitob
-    python bitikchi.py birlashtir ish/kitob qarorlar.json
-    python bitikchi.py korpus-qur                     # «Jahon adabiyoti» indeksi (bir marta)
-    python bitikchi.py korpus "chidab bo'lmas darajada"
-    python bitikchi.py ozbek-korpus-qur              # o'zbek adabiy korpusi + n-grammlar (bir marta, ~1 soat)
+    python sayqal.py tayyorla manba/kitob --uslub badiiy --daraja yengil
+    python sayqal.py api ish/kitob                  # 1-dvigatel: Claude API
+    (yoki Claude Code'da: "sayqal agenti bilan ish/kitob ni qayta yoz")   # 2-dvigatel
+    python sayqal.py hisobot ish/kitob
+    python sayqal.py birlashtir ish/kitob qarorlar.json
+    python sayqal.py korpus-qur                     # «Jahon adabiyoti» indeksi (bir marta)
+    python sayqal.py korpus "chidab bo'lmas darajada"
+    python sayqal.py ozbek-korpus-qur              # o'zbek adabiy korpusi + n-grammlar (bir marta, ~1 soat)
 
 Sayqal (to'liq tartib, Claude Code'da):
     tayyorla → «xaritachi agenti» (ish/xarita.md) → oquvchi-tayyorla → «oquvchi agentlari» → oquvchi-qolla
-    → «bitikchi agentlari» → hisobot / word → muharrir qarorlari → birlashtir (qarorlar bankga qaytadi)
+    → «sayqal agentlari» → hisobot / word → muharrir qarorlari → birlashtir (qarorlar bankga qaytadi)
     ab-tayyorla ish/A ish/B → hakam → ab-hisobla   # ikki variantni ko'r solishtirish
 """
 
@@ -19,7 +19,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from bitikchi.uslublar import DARAJALAR, STANDART_DARAJA, STANDART_USLUB, USLUBLAR
+from sayqal.uslublar import DARAJALAR, STANDART_DARAJA, STANDART_USLUB, USLUBLAR
 
 ILDIZ = Path(__file__).resolve().parent
 
@@ -28,7 +28,7 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
-    p = argparse.ArgumentParser(prog="bitikchi", description="Tarjimani asliyat bilan solishtirib qayta yozish")
+    p = argparse.ArgumentParser(prog="sayqal", description="Tarjimani asliyat bilan solishtirib qayta yozish")
     sub = p.add_subparsers(dest="buyruq", required=True)
 
     t = sub.add_parser("tayyorla", help="asliyat.txt + tarjima.txt dan ish papkasini tayyorlash")
@@ -77,14 +77,14 @@ def main() -> None:
 
     km = sub.add_parser("korpus-matn", help="«Jahon adabiyoti» PDF sonlarini matnga o'girish (korpus-qur dan oldin)")
     km.add_argument("pdf", type=Path, help="JA_YYYY-MM.pdf fayllari papkasi")
-    km.add_argument("--korpus", type=Path, help="korpus papkasi, matn/ shu yerga yoziladi (standart: BITIKCHI_JAHON_MANBA)")
+    km.add_argument("--korpus", type=Path, help="korpus papkasi, matn/ shu yerga yoziladi (standart: SAYQAL_JAHON_MANBA)")
 
     kq = sub.add_parser("korpus-qur", help="«Jahon adabiyoti» korpusidan qidiruv indeksini qurish")
-    kq.add_argument("--korpus", type=Path, help="korpus papkasi (standart: BITIKCHI_JAHON_MANBA yoki korpus/manba/jahon_adabiyoti)")
+    kq.add_argument("--korpus", type=Path, help="korpus papkasi (standart: SAYQAL_JAHON_MANBA yoki korpus/manba/jahon_adabiyoti)")
     kq.add_argument("--indeks", type=Path, help="indeks fayli (standart: korpus/jahon_adabiyoti.sqlite)")
 
     oq = sub.add_parser("ozbek-korpus-qur", help="o'zbek adabiy korpusi + Jahon adabiyoti: birikmalar sanog'i (bir marta)")
-    oq.add_argument("--manba", type=Path, help="Digitaluz parquet papkasi (standart: BITIKCHI_OZBEK_MANBA yoki korpus/manba/digitaluz)")
+    oq.add_argument("--manba", type=Path, help="Digitaluz parquet papkasi (standart: SAYQAL_OZBEK_MANBA yoki korpus/manba/digitaluz)")
     oq.add_argument("--faqat-ngramm", action="store_true", help="korpus/adabiy tayyor bo'lsa — faqat sanoqlarni qayta qurish")
 
     ot = sub.add_parser("oquvchi-tayyorla", help="ko'r o'quvchi bosqichi: faqat o'zbekcha bo'laklar (oquvchi/bolaklar)")
@@ -139,9 +139,9 @@ def main() -> None:
     arg = p.parse_args()
 
     if arg.buyruq == "tayyorla":
-        from bitikchi.kirish import tayyorla
+        from sayqal.kirish import tayyorla
         ish = arg.ish or (ILDIZ / "ish" / arg.manba.resolve().name)
-        from bitikchi.ozbek_korpus import NGRAMM_BAZA
+        from sayqal.ozbek_korpus import NGRAMM_BAZA
         ishora = not arg.ishorasiz and NGRAMM_BAZA.exists()
         s = tayyorla(arg.manba, ish, arg.uslub, arg.daraja, arg.bolak, arg.qoidalar, arg.namunalar, arg.bank,
                      korpus_ishora=ishora, asliyatsiz=False if arg.asliyat_bilan else None)
@@ -151,17 +151,17 @@ def main() -> None:
         if ishora:
             print(f"  korpus ishoralari: {s['korpus_ishoralari']}")
     elif arg.buyruq == "api":
-        from bitikchi.api_dvigatel import ishga_tushir
+        from sayqal.api_dvigatel import ishga_tushir
         ishga_tushir(arg.ish, arg.effort, arg.parallel, arg.quruq)
     elif arg.buyruq == "hisobot":
-        from bitikchi.hisobot import hisobot_yarat
+        from sayqal.hisobot import hisobot_yarat
         hisobot_yarat(arg.ish, korpus=not arg.korpussiz, korpus_yoli=arg.indeks)
     elif arg.buyruq == "word":
-        from bitikchi.word_hisobot import word_yarat
+        from sayqal.word_hisobot import word_yarat
         word_yarat(arg.ish, arg.chiqish or arg.ish / "solishtirma.docx", arg.nom, arg.kitob_belgilari,
                    not arg.korpussiz, arg.mezon)
     elif arg.buyruq == "vyorstkaga":
-        from bitikchi.vyorstka import vyorstkaga
+        from sayqal.vyorstka import vyorstkaga
         chiqish = arg.chiqish or arg.toliq.with_name(arg.toliq.stem + "_sayqal" + arg.toliq.suffix)
         natija = vyorstkaga(arg.ish, arg.toliq, chiqish, arg.tartib, arg.qarorlar)
         print(f"Vyorstka: {natija['chiqish']}")
@@ -170,29 +170,29 @@ def main() -> None:
         if natija["mos_emas_royxati"]:
             print("  mos kelmagan abzatslar:", natija["mos_emas_royxati"])
     elif arg.buyruq == "birlashtir":
-        from bitikchi.yakun import birlashtir
+        from sayqal.yakun import birlashtir
         birlashtir(arg.ish, arg.qarorlar or arg.ish / "qarorlar.json")
     elif arg.buyruq == "korpus-matn":
-        from bitikchi import korpus
+        from sayqal import korpus
         natija = korpus.pdf_matnga(arg.pdf, arg.korpus or korpus.STANDART_KORPUS)
         print(f"Matnga o'girildi: {natija['yozildi']} son")
         if natija["skaner"]:
             print("Matni deyarli yo'q (skaner, OCR kerak): " + ", ".join(natija["skaner"]))
     elif arg.buyruq == "korpus-qur":
-        from bitikchi import korpus
+        from sayqal import korpus
         malumot = korpus.indeks_qur(arg.korpus or korpus.STANDART_KORPUS, arg.indeks or korpus.STANDART_INDEKS)
         print(f"Indeks tayyor: {malumot['sonlar']} son, {malumot['sahifalar']} sahifa, "
               f"{int(malumot['belgilar']) / 1e6:.0f} mln belgi")
     elif arg.buyruq == "ozbek-korpus-qur":
-        from bitikchi import ozbek_korpus
+        from sayqal import ozbek_korpus
         if not arg.faqat_ngramm:
             print(ozbek_korpus.adabiy_qur(arg.manba or ozbek_korpus.STANDART_MANBA))
         print(ozbek_korpus.ngramm_qur())
         print(ozbek_korpus.meyor_qur())
     elif arg.buyruq == "kanon-qur":
-        from bitikchi import kanon
-        from bitikchi.lugat import gap_indeks_qur
-        from bitikchi.ozbek_korpus import meyor_qur
+        from sayqal import kanon
+        from sayqal.lugat import gap_indeks_qur
+        from sayqal.ozbek_korpus import meyor_qur
         if not arg.faqat_sanoq:
             natija = kanon.kanon_qur()
             print(f"Kanon: {natija['hujjat']} asar, {natija['soz'] / 1e6:.1f} mln so'z; muallif haqidagi {natija['haqida_chiqarildi']} kitob chiqarildi")
@@ -201,11 +201,11 @@ def main() -> None:
         print(gap_indeks_qur(hujjatlar=900, har_biridan=60000, manba_sql=kanon_sql))
         print(meyor_qur(manba_sql=kanon_sql))
     elif arg.buyruq == "lugat-qur":
-        from bitikchi.lugat import birikma_lugat_qur, gap_indeks_qur
+        from sayqal.lugat import birikma_lugat_qur, gap_indeks_qur
         print(f"birikma_lugat: {birikma_lugat_qur():,} qator")
         print(gap_indeks_qur(hujjatlar=arg.hujjatlar))
     elif arg.buyruq == "soz":
-        from bitikchi.lugat import Lugat
+        from sayqal.lugat import Lugat
         lugat = Lugat()
         for ibora in arg.ibora:
             natija = lugat.soz(ibora)
@@ -222,8 +222,8 @@ def main() -> None:
             for gap in natija["gaplar"]:
                 print(f"  misol — {gap}")
     elif arg.buyruq == "darvoza":
-        from bitikchi.kirish import hammasini_yukla, oqi_json, yoz_json
-        from bitikchi.korpus_ishora import Darvoza
+        from sayqal.kirish import hammasini_yukla, oqi_json, yoz_json
+        from sayqal.korpus_ishora import Darvoza
         if arg.qaytar:
             sozlamalar = oqi_json(arg.ish / "sozlamalar.json")
             tiklandi = 0
@@ -262,39 +262,39 @@ def main() -> None:
                 yoz_json(arg.ish / "natijalar" / nom, yozuvlar)
             print(f"  {len(otmadi)} ta taklif asl matnga qaytarildi (rad_taklif maydonida saqlandi).")
     elif arg.buyruq == "oquvchi-tayyorla":
-        from bitikchi.oquvchi import oquvchi_tayyorla
+        from sayqal.oquvchi import oquvchi_tayyorla
         soni = oquvchi_tayyorla(arg.ish)
         print(f"O'quvchi uchun {soni} bo'lak: {arg.ish / 'oquvchi' / 'bolaklar'}")
         print("  Claude Code'da: har bo'lak uchun «oquvchi agenti bilan <ish> NNN bo'lagini o'qi», keyin: oquvchi-qolla")
     elif arg.buyruq == "oquvchi-qolla":
-        from bitikchi.oquvchi import oquvchi_qolla
+        from sayqal.oquvchi import oquvchi_qolla
         sanoq = oquvchi_qolla(arg.ish)
         print("O'quvchi belgilari biriktirildi: " + ", ".join(f"{kalit} {qiymat}" for kalit, qiymat in sanoq.items()))
     elif arg.buyruq == "ab-tayyorla":
-        from bitikchi.ab import ab_tayyorla
+        from sayqal.ab import ab_tayyorla
         chiqish = arg.chiqish or (ILDIZ / "ish" / "ab" / f"{arg.ish_a.name}-vs-{arg.ish_b.name}")
         natija = ab_tayyorla(arg.ish_a, arg.ish_b, chiqish, arg.soni, arg.urug)
         print(f"Ko'r solishtirish — {natija['tanlangan']} juftlik ({natija['nomzodlar']} nomzoddan) → {natija['papka']}")
         print("  Muharrir: juftlar.docx oxirgi ustunini to'ldiradi; agent-hakam: hakam-korsatma.md → hakam.json")
     elif arg.buyruq == "ab-hisobla":
-        from bitikchi.ab import ab_hisobla
+        from sayqal.ab import ab_hisobla
         natija = ab_hisobla(arg.papka, arg.javob)
         print(f"A = {natija['ish_a']}")
         print(f"B = {natija['ish_b']}")
         print(f"  A yutdi {natija['a_yutdi']}, B yutdi {natija['b_yutdi']}, teng {natija['teng']}, javobsiz {natija['javobsiz']}")
         if arg.bankga:
-            from bitikchi.ab import bankga
+            from sayqal.ab import bankga
             print(f"  Bankga {bankga(arg.papka, arg.javob)} ta namuna qo'shildi (muharrir tanlovlaridan).")
     elif arg.buyruq == "bank-qur" and arg.qarorlar:
-        from bitikchi import bank
-        from bitikchi.kirish import hammasini_yukla, oqi_json
+        from sayqal import bank
+        from sayqal.kirish import hammasini_yukla, oqi_json
         sozlamalar, bandlar, natijalar = hammasini_yukla(arg.qarorlar)
         qarorlar = {int(kalit): qiymat for kalit, qiymat in (oqi_json(arg.qarorlar / "qarorlar.json", {}) or {}).items()}
         qoshildi = bank.bankga_qosh(bank.qarorlardan(arg.qarorlar, qarorlar, sozlamalar, bandlar, natijalar),
                                     arg.chiqish or bank.STANDART_BANK)
         print(f"Bankga {qoshildi} ta yangi namuna qo'shildi (muharrir qarorlaridan).")
     elif arg.buyruq == "bank-qur":
-        from bitikchi import bank
+        from sayqal import bank
         natija = bank.bank_qur(arg.chiqish or bank.STANDART_BANK, docx_papka=arg.docx_papka,
                                tarjimon_pdf=arg.tarjimon_pdf, bosma_pdf=arg.bosma_pdf, kitob=arg.kitob,
                                sinov_boblari=tuple(b.strip() for b in arg.sinov_boblari.split(",") if b.strip()),
@@ -302,7 +302,7 @@ def main() -> None:
         for (manba, turi, qabul), soni in sorted(natija.items()):
             print(f"  {manba} · {turi} · {'qabul' if qabul else 'rad'}: {soni}")
     elif arg.buyruq == "korpus":
-        from bitikchi import korpus
+        from sayqal import korpus
         manba = korpus.Korpus(arg.indeks or korpus.STANDART_INDEKS)
         for ibora in arg.ibora:
             natija = manba.sana(ibora, arg.misol, arg.ocrsiz, arg.muallifsiz)

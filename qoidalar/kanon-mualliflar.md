@@ -1,12 +1,12 @@
-# Kanon — Bitikchi tayanadigan zamonaviy oʻzbek nasri
+# Kanon — Sayqal tayanadigan zamonaviy oʻzbek nasri
 
-Bitikchi «oʻzbek adibi buni qanday deydi» degan savolga shu roʻyxatdagi mualliflarning asl asarlaridan
+Sayqal «oʻzbek adibi buni qanday deydi» degan savolga shu roʻyxatdagi mualliflarning asl asarlaridan
 javob oladi: lugʻat (birikmalar, misol gaplar), meʼyorlar va korpus ishoralari faqat kanondan.
 Keng korpus (518 mln soʻz) faqat «bu birikma oʻzbek tilida umuman bormi» degan tekshiruv uchun qoladi.
 
 Qoida: har qatorda — muallif nomi (korpus matnidagi yozuvda, kichik harf, ʻ ʼ belgilari bilan); `#` bilan
 boshlangan qator — izoh. Nasr ustalari; shoirlar kiritilmaydi (sheʼr birikmalari nasr meʼyori emas).
-Roʻyxatni tahrirlang: qator oʻchirish — chiqarish, qator qoʻshish — kiritish. Keyin: `bitikchi.py kanon-qur`.
+Roʻyxatni tahrirlang: qator oʻchirish — chiqarish, qator qoʻshish — kiritish. Keyin: `sayqal.py kanon-qur`.
 
 ## Klassik nasr (XX asr birinchi yarmi)
 abdulla qodiriy
