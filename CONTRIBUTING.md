@@ -19,6 +19,7 @@ git clone https://github.com/<sizning-akkauntingiz>/uz-sayqal-noshir.git
 cd uz-sayqal-noshir
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\pip install pytest  # faqat testlar uchun
 .venv\Scripts\python sayqal.py --help
 ```
 

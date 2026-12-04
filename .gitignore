@@ -10,6 +10,7 @@
 !/requirements.txt
 !/sayqal.py
 !/sayqal/
+!/tests/
 !/qoidalar/
 !/.claude/
 /.claude/*
