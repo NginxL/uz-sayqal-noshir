@@ -1,0 +1,18 @@
+# Repoga faqat kod, qoidalar va agentlar kiradi. Kitob matnlari (namunalar/, ish/, bank/, jurnal/),
+# korpus/ va nashriyotning ichki fayllari kirmaydi: ro'yxatda yo'q narsa avtomatik e'tiborsiz qoladi.
+/*
+!/.gitignore
+!/LICENSE
+!/NOTICE
+!/README.md
+!/requirements.txt
+!/bitikchi.py
+!/bitikchi/
+!/qoidalar/
+!/.claude/
+/.claude/*
+!/.claude/agents/
+
+__pycache__/
+*.pyc
+*.tmp
